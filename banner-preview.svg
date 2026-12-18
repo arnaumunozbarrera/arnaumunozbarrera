@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="720" height="190" viewBox="0 0 720 190" role="img" aria-labelledby="title desc">
+  <title id="title">Data Science and Computer Engineer</title>
+  <desc id="desc">Click to visit Arnau Muñoz's website</desc>
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ef2939" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".05"/>
+    </linearGradient>
+    <radialGradient id="bright-glow" cx="50%" cy="50%" r="60%">
+      <stop offset="0" stop-color="#ff5b4a" stop-opacity=".78"/>
+      <stop offset=".42" stop-color="#ef2939" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#ef2939" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur" x="-30%" y="-50%" width="160%" height="200%">
+      <feGaussianBlur stdDeviation="17"/>
+    </filter>
+    <filter id="shadow" x="-20%" y="-30%" width="150%" height="180%">
+      <feDropShadow dx="9" dy="9" stdDeviation="0" flood-color="#080b11"/>
+      <feDropShadow dx="11" dy="11" stdDeviation="0" flood-color="#ff5b4a"/>
+    </filter>
+  </defs>
+
+  <a xlink:href="https://arnaumb-dev.netlify.app/" href="https://arnaumb-dev.netlify.app/" target="_blank">
+    <g transform="rotate(-1 360 95)" filter="url(#shadow)">
+      <rect x="28" y="24" width="664" height="142" rx="16" fill="url(#glass)" stroke="#ff887b" stroke-opacity=".53"/>
+      <rect x="206" y="91" width="470" height="86" rx="43" fill="url(#bright-glow)" filter="url(#blur)"/>
+      <path d="M40 43C105 4 185 11 253 28" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="2"/>
+      <text x="70" y="91" fill="#f0f1f3" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="700" letter-spacing="-3">Data Science</text>
+      <text x="70" y="142" fill="#9da3ad" font-family="Arial, Helvetica, sans-serif" font-size="51" font-weight="700" letter-spacing="-3">&amp; Computer Engineer</text>
+    </g>
+  </a>
+</svg>
