@@ -14,7 +14,7 @@
       main{width:min(100%,900px);margin:auto;text-align:center}
 
       /* Stack: the label row takes exactly the banner's width */
-      .stack{display:inline-flex;flex-direction:column;align-items:stretch;gap:44px;max-width:100%;text-align:left}
+      .stack{display:inline-flex;flex-direction:column;align-items:stretch;gap:18px;max-width:100%;text-align:left}
 
       /* Banner (12 · glass double / original) */
       .banner{position:relative;isolation:isolate;max-width:100%;padding:22px 30px;color:#fff;border:1px solid #ff887b88;border-radius:16px;transform:rotate(-1deg);background:linear-gradient(120deg,#ef293933,#ffffff0d);box-shadow:9px 9px 0 #080b11,11px 11px 0 var(--coral),inset 0 1px #ffffff22;backdrop-filter:blur(14px)}
@@ -24,6 +24,7 @@
       .banner h2 strong{font-weight:700}
       .banner h2 em{font-style:normal;font-weight:400;color:#fff}
 
+      .stack>.banner{margin-bottom:14px}
       /* Label row (02 · glass red) */
       .label-row{display:flex;align-items:stretch;gap:16px;width:100%}
       .label{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:58px;padding:0 20px;color:var(--white);font:500 16px var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:transform .2s,box-shadow .2s}
@@ -54,7 +55,7 @@
       .tech{position:relative;isolation:isolate;overflow:hidden;flex:1 1 0;min-width:0;padding:28px 30px 24px;border:1px solid #ffffff14;border-radius:16px;background:linear-gradient(120deg,#ef29390d,#ffffff05);box-shadow:inset 0 1px #ffffff0d,0 14px 28px #0006;backdrop-filter:blur(10px);text-align:left}
       .tech h3{display:flex;align-items:center;gap:12px;margin:0;color:var(--coral);font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase}
       .tech h3:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#ff5b4a88,transparent)}
-      .cloud{position:relative;height:300px;margin-top:6px;cursor:grab;touch-action:none;user-select:none}
+      .cloud{position:relative;height:230px;margin-top:6px;cursor:grab;touch-action:none;user-select:none}
       .cloud:active{cursor:grabbing}
       .cloud:before{content:'';position:absolute;left:50%;top:50%;width:240px;height:240px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#ef293926 0,transparent 68%);z-index:-1}
       .cloud .icon{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;will-change:transform,opacity}
@@ -63,20 +64,19 @@
       .topics b{color:var(--coral);font-weight:500}
 
       /* Row: tech cloud + award card */
-      .row2{display:flex;align-items:stretch;gap:16px;width:100%}
+      .row2{display:flex;align-items:flex-start;gap:16px;width:100%}
       /* Award card */
-      .award{flex:1 1 0;min-width:0;display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden;padding:28px 30px 26px;border:1px solid #ffffff14;border-radius:16px;background:linear-gradient(120deg,#ef29390d,#ffffff05);box-shadow:inset 0 1px #ffffff0d,0 14px 28px #0006;backdrop-filter:blur(10px);text-align:left}
+      .award{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;position:relative;isolation:isolate;overflow:hidden;padding:22px 26px;border:1px solid #ffffff14;border-radius:16px;background:linear-gradient(120deg,#ef29390d,#ffffff05);box-shadow:inset 0 1px #ffffff0d,0 14px 28px #0006;backdrop-filter:blur(10px);text-align:left}
       .award:before{content:'';position:absolute;inset:-40% -20% 55% 50%;background:#ff5b4a1a;filter:blur(40px);z-index:-1}
-      .award h3{display:flex;align-items:center;gap:12px;margin:0 0 20px;color:var(--coral);font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase}
-      .award h3:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#ff5b4a88,transparent)}
-      .award-main{flex:1;display:flex;gap:18px}
-      .award-bar{flex:0 0 4px;border-radius:4px;background:linear-gradient(180deg,#ff5b4a,#ef2939 60%,#8f1425);box-shadow:0 0 14px #ef293966}
-      .award-body{flex:1;min-width:0;display:flex;flex-direction:column}
-      .award h4{margin:0;color:var(--white);font:600 24px/1.1 var(--sans);letter-spacing:-.03em}
-      .award p{margin:10px 0 0;color:#e2e4e9;font:400 15px/1.5 var(--sans)}
-      .award-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:auto;padding-top:22px}
-      .award-date{color:var(--muted);font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
-      .award-foot img{width:46px;height:46px;object-fit:contain}
+      .award h3{display:flex;align-items:center;gap:12px;margin:0 0 16px;color:var(--coral);font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+      .award h3:after{content:'';flex:1;order:1;height:1px;background:linear-gradient(90deg,#ff5b4a88,transparent)}
+      .award-date{order:2;color:var(--muted);font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+      .award-main{display:flex;align-items:center;gap:16px}
+      .award-bar{align-self:stretch;flex:0 0 4px;border-radius:4px;background:linear-gradient(180deg,#ff5b4a,#ef2939 60%,#8f1425);box-shadow:0 0 14px #ef293966}
+      .award-body{flex:1;min-width:0}
+      .award h4{margin:0;color:var(--white);font:600 20px/1.1 var(--sans);letter-spacing:-.03em;white-space:nowrap}
+      .award p{margin:6px 0 0;color:#e2e4e9;font:400 14px/1.4 var(--sans)}
+      .award-main img{flex:0 0 auto;width:40px;height:40px;object-fit:contain}
       /* Heatmap */
       .heat{position:relative;isolation:isolate;overflow:hidden;width:100%;padding:28px 30px 24px;border:1px solid #ffffff14;border-radius:16px;background:linear-gradient(120deg,#ef29390d,#ffffff05);box-shadow:inset 0 1px #ffffff0d,0 14px 28px #0006;backdrop-filter:blur(10px);text-align:left}
       .heat:before{content:'';position:absolute;inset:-50% 55% 60% -15%;background:#ff5b4a1a;filter:blur(40px);z-index:-1}
@@ -95,7 +95,7 @@
       .heat-foot span:first-child{margin-right:4px}.heat-foot span:last-child{margin-left:4px}
 
       /* README render mode (used by build_readme.py) */
-      html.render body{background:#0d1117;padding:40px}
+      html.render body{background:radial-gradient(70% 22% at 12% 4%,#6b2a2a99 0,transparent 100%),radial-gradient(55% 18% at 88% 30%,#ef29391f 0,transparent 100%),radial-gradient(60% 20% at 15% 62%,#ef29391a 0,transparent 100%),radial-gradient(55% 18% at 85% 92%,#ef293918 0,transparent 100%),#0d1117;padding:40px}
       html.render main{width:720px}
       html.render .banner h2{font-size:60px}
 
@@ -124,14 +124,14 @@
             <div class="topics"><span>AI</span><b>·</b><span>ML</span><b>·</b><span>Data</span></div>
           </section>
           <article class="award" data-part="award">
-            <h3>Awards</h3>
+            <h3>Awards<span class="award-date">November 2025</span></h3>
             <div class="award-main">
               <span class="award-bar" aria-hidden="true"></span>
               <div class="award-body">
                 <h4>UAB Hackathon Winner</h4>
                 <p>Grupo Caja Ingenieros Challenge</p>
-                <div class="award-foot"><span class="award-date">November 2025</span><img src="icons/hackathon-logo.png" alt="Grupo Caja Ingenieros" /></div>
               </div>
+              <img src="icons/hackathon-logo.png" alt="Grupo Caja Ingenieros" />
             </div>
           </article>
         </div>
@@ -151,9 +151,16 @@
     <script src="tech-cloud.js"></script>
     <script src="heatmap.js"></script>
     <script>
+      // Award card: half the height of the tech card when they sit side by side
+      const fitAward = () => {
+        const t = document.querySelector('.tech'), a = document.querySelector('.award');
+        a.style.height = getComputedStyle(t.parentNode).flexDirection === 'row' ? t.offsetHeight / 2 + 'px' : '';
+      };
+      fitAward(); addEventListener('resize', fitAward);
+
       // README render mode: expose layout boxes for build_readme.py
       if (location.hash.includes('render')) {
-        document.documentElement.classList.add('render');
+        document.documentElement.classList.add('render'); fitAward();
         const dump = () => {
           const out = {};
           document.querySelectorAll('[data-part]').forEach(el => { const r = el.getBoundingClientRect(); out[el.dataset.part] = [r.left, r.top, r.right, r.bottom]; });
