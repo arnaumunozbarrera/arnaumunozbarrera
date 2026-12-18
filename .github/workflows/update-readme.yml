@@ -1,0 +1,30 @@
+# Re-renders the README images every day so the GitHub activity heatmap stays current.
+# The tech-cloud GIF is kept as is (--frames 0); rebuild it locally when the tool list changes.
+name: Update README
+
+on:
+  schedule:
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - name: Render README images
+        run: python src/build_readme.py --out . --frames 0
+      - name: Commit if changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add README.md assets
+          git diff --cached --quiet || git commit -m 'Update README images'
+          git push

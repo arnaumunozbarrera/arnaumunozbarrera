@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arnau</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{--bg:#060a10;--line:#303846;--red:#ef2939;--coral:#ff5b4a;--white:#f0f1f3;--muted:#8791a3;--mono:'DM Mono',monospace;--sans:'Space Grotesk',sans-serif}
+      *{box-sizing:border-box}
+      body{margin:0;min-height:100vh;padding:32px;background:radial-gradient(circle at 50% 0,#260b12 0,#060a10 48%);color:var(--white);font-family:var(--sans)}
+      main{width:min(100%,900px);margin:auto;text-align:center}
+
+      /* Stack: the label row takes exactly the banner's width */
+      .stack{display:inline-flex;flex-direction:column;align-items:stretch;gap:44px;max-width:100%;text-align:left}
+
+      /* Banner (12 · glass double / original) */
+      .banner{position:relative;isolation:isolate;max-width:100%;padding:22px 30px;color:#fff;border:1px solid #ff887b88;border-radius:16px;transform:rotate(-1deg);background:linear-gradient(120deg,#ef293933,#ffffff0d);box-shadow:9px 9px 0 #080b11,11px 11px 0 var(--coral),inset 0 1px #ffffff22;backdrop-filter:blur(14px)}
+      .banner:before{content:'';position:absolute;inset:-28% 42% 46% -24%;background:#ff6b5b66;filter:blur(28px);z-index:-1}
+      .banner:after{content:'';position:absolute;inset:36% -10% -18% 25%;background:radial-gradient(ellipse at center,#ff5b4acc 0,#ef293966 38%,transparent 72%);filter:blur(12px);z-index:-1}
+      .banner h2{position:relative;z-index:2;margin:0;font-size:clamp(34px,7vw,72px);line-height:.95;letter-spacing:-.07em;font-weight:600;text-shadow:2px 2px 0 #650d17}
+      .banner h2 strong{font-weight:700}
+      .banner h2 em{font-style:normal;font-weight:400;color:#fff}
+
+      /* Label row (02 · glass red) */
+      .label-row{display:flex;align-items:stretch;gap:16px;width:100%}
+      .label{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:58px;padding:0 20px;color:var(--white);font:500 16px var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:transform .2s,box-shadow .2s}
+      .label:hover{transform:translateY(-2px)}
+      .glass{border:1px solid #ff7b7066;border-radius:8px;background:linear-gradient(120deg,#ef293933,#ffffff0d);box-shadow:inset 0 1px #ffffff22,0 12px 25px #0008;backdrop-filter:blur(14px);overflow:hidden}
+      .glass:before{content:'';position:absolute;inset:-80% 45% -30% -18%;background:#ff5b4a66;filter:blur(24px);z-index:-1}
+      .glass:hover{box-shadow:inset 0 1px #ffffff33,0 16px 30px #000a,0 0 22px #ef293933}
+      .logo{flex:0 0 auto;justify-content:center;gap:0;padding:0 26px;font:700 22px var(--sans);letter-spacing:-.02em}
+      .logo:before{inset:-60% 10% -40% -30%}
+      .logo .word{display:inline-block;white-space:nowrap;line-height:1}
+      .logo .r{display:inline-block;width:.65em;height:.7em;margin-right:-.02em;vertical-align:baseline;overflow:hidden}
+      .link{flex:1 1 auto}
+      .mail{flex:0 0 58px;justify-content:center;padding:0}
+      .mail svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+      .mail:before{inset:-60% 0 -40% -40%}
+      .arrow{color:var(--coral);font-size:20px;line-height:1}
+
+      /* About me */
+      .about{position:relative;isolation:isolate;overflow:hidden;width:100%;padding:28px 30px 30px;border:1px solid #ffffff14;border-radius:16px;background:linear-gradient(120deg,#ef29390d,#ffffff05);box-shadow:inset 0 1px #ffffff0d,0 14px 28px #0006;backdrop-filter:blur(10px);text-align:left}
+      .about:before{content:'';position:absolute;inset:-40% 60% 55% -20%;background:#ff5b4a1a;filter:blur(40px);z-index:-1}
+      .about h3{display:flex;align-items:center;gap:12px;margin:0 0 18px;color:var(--coral);font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+      .about h3:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#ff5b4a88,transparent)}
+      .about p{margin:0;color:#e2e4e9;font:400 17px/1.75 var(--sans)}
+      .about p+p{margin-top:14px}
+      .about strong{color:var(--white);font-weight:600}
+
+      /* Tech cloud */
+      .tech{position:relative;isolation:isolate;overflow:hidden;flex:1 1 0;min-width:0;padding:28px 30px 24px;border:1px solid #ffffff14;border-radius:16px;background:linear-gradient(120deg,#ef29390d,#ffffff05);box-shadow:inset 0 1px #ffffff0d,0 14px 28px #0006;backdrop-filter:blur(10px);text-align:left}
+      .tech h3{display:flex;align-items:center;gap:12px;margin:0;color:var(--coral);font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+      .tech h3:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#ff5b4a88,transparent)}
+      .cloud{position:relative;height:300px;margin-top:6px;cursor:grab;touch-action:none;user-select:none}
+      .cloud:active{cursor:grabbing}
+      .cloud:before{content:'';position:absolute;left:50%;top:50%;width:240px;height:240px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#ef293926 0,transparent 68%);z-index:-1}
+      .cloud .icon{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;will-change:transform,opacity}
+      .cloud .icon img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 4px 10px #0009)}
+      .topics{display:flex;justify-content:center;gap:14px;color:var(--muted);font:500 12px var(--mono);letter-spacing:.2em;text-transform:uppercase}
+      .topics b{color:var(--coral);font-weight:500}
+
+      /* Row: tech cloud + award card */
+      .row2{display:flex;align-items:stretch;gap:16px;width:100%}
+      /* Award card */
+      .award{flex:1 1 0;min-width:0;display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden;padding:28px 30px 26px;border:1px solid #ffffff14;border-radius:16px;background:linear-gradient(120deg,#ef29390d,#ffffff05);box-shadow:inset 0 1px #ffffff0d,0 14px 28px #0006;backdrop-filter:blur(10px);text-align:left}
+      .award:before{content:'';position:absolute;inset:-40% -20% 55% 50%;background:#ff5b4a1a;filter:blur(40px);z-index:-1}
+      .award h3{display:flex;align-items:center;gap:12px;margin:0 0 20px;color:var(--coral);font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+      .award h3:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#ff5b4a88,transparent)}
+      .award-main{flex:1;display:flex;gap:18px}
+      .award-bar{flex:0 0 4px;border-radius:4px;background:linear-gradient(180deg,#ff5b4a,#ef2939 60%,#8f1425);box-shadow:0 0 14px #ef293966}
+      .award-body{flex:1;min-width:0;display:flex;flex-direction:column}
+      .award h4{margin:0;color:var(--white);font:600 24px/1.1 var(--sans);letter-spacing:-.03em}
+      .award p{margin:10px 0 0;color:#e2e4e9;font:400 15px/1.5 var(--sans)}
+      .award-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:auto;padding-top:22px}
+      .award-date{color:var(--muted);font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+      .award-foot img{width:46px;height:46px;object-fit:contain}
+      /* Heatmap */
+      .heat{position:relative;isolation:isolate;overflow:hidden;width:100%;padding:28px 30px 24px;border:1px solid #ffffff14;border-radius:16px;background:linear-gradient(120deg,#ef29390d,#ffffff05);box-shadow:inset 0 1px #ffffff0d,0 14px 28px #0006;backdrop-filter:blur(10px);text-align:left}
+      .heat:before{content:'';position:absolute;inset:-50% 55% 60% -15%;background:#ff5b4a1a;filter:blur(40px);z-index:-1}
+      .heat h3{display:flex;align-items:center;gap:12px;margin:0 0 20px;color:var(--coral);font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+      .heat h3:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#ff5b4a88,transparent)}
+      .heat-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}
+      .heat-stats strong{display:block;color:var(--white);font:600 28px/1 var(--sans);letter-spacing:-.04em}
+      .heat-stats span{display:block;margin-top:6px;color:var(--muted);font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+      .heat-graph{aspect-ratio:769/113}
+      .heat-graph svg,.heat-graph img{display:block;width:100%;height:auto}
+      .heat-graph text{fill:var(--muted);font:500 9px var(--mono)}
+      .heat-graph rect{stroke:#ffffff08;stroke-width:1}
+      .l0{fill:#ffffff0d;background:#ffffff0d}.l1{fill:#5a1520;background:#5a1520}.l2{fill:#9a1f2d;background:#9a1f2d}.l3{fill:#e0293b;background:#e0293b}.l4{fill:#ff6a59;background:#ff6a59}
+      .heat-foot{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin-top:14px;color:var(--muted);font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+      .heat-foot i{width:11px;height:11px;border-radius:2.5px}
+      .heat-foot span:first-child{margin-right:4px}.heat-foot span:last-child{margin-left:4px}
+
+      /* README render mode (used by build_readme.py) */
+      html.render body{background:#0d1117;padding:40px}
+      html.render main{width:720px}
+      html.render .banner h2{font-size:60px}
+
+      @media(max-width:680px){body{padding:18px}.banner h2{font-size:clamp(25px,9vw,38px)}.label{font-size:13px;min-height:50px;padding:0 14px}.logo{font-size:18px;padding:0 16px}.mail{flex-basis:50px}.about{padding:22px 18px}.about p{font-size:15px}.row2{flex-direction:column}.tech,.award{flex:none;width:100%}.award{padding:22px 18px}.heat{padding:22px 18px}.heat-stats{grid-template-columns:repeat(2,1fr)}.tech{padding:22px 18px 20px}.cloud{height:260px}.cloud .icon{width:34px;height:34px;margin:-17px 0 0 -17px}}
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="stack" data-part="stack">
+        <div class="banner" data-part="banner"><h2><strong>Data Science</strong><br /><em>&amp; Computer Engineer</em></h2></div>
+        <nav class="label-row" data-part="labels">
+          <a class="label glass link" data-part="link" href="https://arnaumb-dev.netlify.app/" target="_blank" rel="noreferrer"><span>Visit my website</span><span class="arrow">↗</span></a>
+          <a class="label glass mail" data-part="mail" href="mailto:arnaumunozbarrera@gmail.com" aria-label="Send me an email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 7 9-7"/></svg></a>
+          <a class="label glass logo" data-part="logo" href="https://arnaumb-dev.netlify.app/" target="_blank" rel="noreferrer" aria-label="ARNAU"><span class="word">A<svg class="r" viewBox="0 0 650 700" aria-hidden="true"><rect x="66" y="0" width="132" height="700" fill="currentColor"/><path d="M250,55 H330 A90,90 0 0 1 330,235 H270 M300,235 L600,412" fill="none" stroke="currentColor" stroke-width="110"/></svg>NAU</span></a>
+        </nav>
+        <section class="about" data-part="about">
+          <h3>About me</h3>
+          <p>I am a <strong>Data Scientist</strong> &amp; <strong>Computer Engineer</strong> focused on <strong>AI, ML, data &amp; systems</strong>. I build solutions that improve how people and technology interact.</p>
+          <p>I have taken solutions from idea to <strong>production</strong>, delivering them to clients with high performance and strong satisfaction.</p>
+          <p>I focus on reliable, scalable systems that create real impact from day one.</p>
+        </section>
+        <div class="row2" data-part="row2">
+          <section class="tech" data-part="tech">
+            <h3>Tools &amp; skills</h3>
+            <div class="cloud" id="cloud" role="img" aria-label="Technologies: PyTorch, Python, R, NumPy, Polars, Tableau, Apache Airflow, GitHub, AWS, Docker, databases"></div>
+            <div class="topics"><span>AI</span><b>·</b><span>ML</span><b>·</b><span>Data</span></div>
+          </section>
+          <article class="award" data-part="award">
+            <h3>Awards</h3>
+            <div class="award-main">
+              <span class="award-bar" aria-hidden="true"></span>
+              <div class="award-body">
+                <h4>UAB Hackathon Winner</h4>
+                <p>Grupo Caja Ingenieros Challenge</p>
+                <div class="award-foot"><span class="award-date">November 2025</span><img src="icons/hackathon-logo.png" alt="Grupo Caja Ingenieros" /></div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <section class="heat" data-part="heatmap">
+          <h3>GitHub activity</h3>
+          <div class="heat-stats">
+            <div><strong id="hTotal">—</strong><span>Contributions · 1y</span></div>
+            <div><strong id="hLongest">—</strong><span>Longest streak</span></div>
+            <div><strong id="hCurrent">—</strong><span>Current streak</span></div>
+            <div><strong id="hBest">—</strong><span>Best day</span></div>
+          </div>
+          <div class="heat-graph" id="heatmap" data-user="arnaumunozbarrera"></div>
+          <div class="heat-foot"><span>Less</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>More</span></div>
+        </section>
+      </div>
+    </main>
+    <script src="tech-cloud.js"></script>
+    <script src="heatmap.js"></script>
+    <script>
+      // README render mode: expose layout boxes for build_readme.py
+      if (location.hash.includes('render')) {
+        document.documentElement.classList.add('render');
+        const dump = () => {
+          const out = {};
+          document.querySelectorAll('[data-part]').forEach(el => { const r = el.getBoundingClientRect(); out[el.dataset.part] = [r.left, r.top, r.right, r.bottom]; });
+          out.page = [0, 0, document.documentElement.scrollWidth, document.documentElement.scrollHeight];
+          let pre = document.getElementById('rects');
+          if (!pre) { pre = document.createElement('script'); pre.type = 'application/json'; pre.id = 'rects'; document.body.appendChild(pre); }
+          pre.textContent = JSON.stringify(out);
+        };
+        addEventListener('load', dump); setInterval(dump, 250);
+      }
+    </script>
+  </body>
+</html>
