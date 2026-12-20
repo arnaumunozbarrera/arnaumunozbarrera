@@ -8,126 +8,155 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
-      :root{--bg:#060a10;--line:#303846;--red:#ef2939;--coral:#ff5b4a;--white:#f0f1f3;--muted:#8791a3;--mono:'DM Mono',monospace;--sans:'Space Grotesk',sans-serif}
+      :root{--bg:#060a10;--panel:#0a0f17;--cell:#0c121b;--cellIn:#0f1621;--line:#1e2530;--line2:#303846;--red:#ef2939;--coral:#ff5b4a;--deep:#8f1425;--text:#e2e4e9;--white:#f0f1f3;--muted:#8791a3;--dim:#5d6676;--mono:'DM Mono',monospace;--sans:'Space Grotesk',sans-serif}
       *{box-sizing:border-box}
-      body{margin:0;min-height:100vh;padding:32px;background:radial-gradient(circle at 50% 0,#260b12 0,#060a10 48%);color:var(--white);font-family:var(--sans)}
+      body{margin:0;min-height:100vh;padding:32px;background:radial-gradient(60% 40% at 50% 0,#ef293912 0,transparent 70%),var(--bg);color:var(--text);font-family:var(--sans)}
       main{width:min(100%,900px);margin:auto;text-align:center}
 
-      /* Stack: the label row takes exactly the banner's width */
-      .stack{display:inline-flex;flex-direction:column;align-items:stretch;gap:18px;max-width:100%;text-align:left}
+      /* Stack: every block takes the banner's width */
+      .stack{display:inline-flex;flex-direction:column;align-items:stretch;gap:16px;max-width:100%;text-align:left}
 
-      /* Banner (12 · glass double / original) */
-      .banner{position:relative;isolation:isolate;max-width:100%;padding:22px 30px;color:#fff;border:1px solid #ff887b88;border-radius:16px;transform:rotate(-1deg);background:linear-gradient(120deg,#ef293933,#ffffff0d);box-shadow:9px 9px 0 #080b11,11px 11px 0 var(--coral),inset 0 1px #ffffff22;backdrop-filter:blur(14px)}
-      .banner:before{content:'';position:absolute;inset:-28% 42% 46% -24%;background:#ff6b5b66;filter:blur(28px);z-index:-1}
-      .banner:after{content:'';position:absolute;inset:36% -10% -18% 25%;background:radial-gradient(ellipse at center,#ff5b4acc 0,#ef293966 38%,transparent 72%);filter:blur(12px);z-index:-1}
-      .banner h2{position:relative;z-index:2;margin:0;font-size:clamp(34px,7vw,72px);line-height:.95;letter-spacing:-.07em;font-weight:600;text-shadow:2px 2px 0 #650d17}
-      .banner h2 strong{font-weight:700}
-      .banner h2 em{font-style:normal;font-weight:400;color:#fff}
+      /* Shared card (CV-Portfolio cell) */
+      .card{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--cell);box-shadow:0 14px 30px #0006}
+      .card:before{content:'';position:absolute;left:-1px;top:18px;bottom:18px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,var(--coral),var(--red) 60%,var(--deep))}
+      .card h3{display:flex;align-items:center;gap:12px;margin:0;color:var(--white);font:600 20px/1.2 var(--sans);letter-spacing:-.03em}
+      .card h3 small{padding:2px 7px;border:1px solid #ef293966;border-radius:4px;color:var(--coral);font:400 10.5px var(--mono);letter-spacing:.14em}
+      .card h3:after{content:'';flex:1;order:9;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
 
-      .stack>.banner{margin-bottom:14px}
-      /* Label row (02 · glass red) */
-      .label-row{display:flex;align-items:stretch;gap:16px;width:100%}
-      .label{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:58px;padding:0 20px;color:var(--white);font:500 16px var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:transform .2s,box-shadow .2s}
-      .label:hover{transform:translateY(-2px)}
-      .glass{border:1px solid #ff7b7066;border-radius:8px;background:linear-gradient(120deg,#ef293933,#ffffff0d);box-shadow:inset 0 1px #ffffff22,0 12px 25px #0008;backdrop-filter:blur(14px);overflow:hidden}
-      .glass:before{content:'';position:absolute;inset:-80% 45% -30% -18%;background:#ff5b4a66;filter:blur(24px);z-index:-1}
-      .glass:hover{box-shadow:inset 0 1px #ffffff33,0 16px 30px #000a,0 0 22px #ef293933}
-      .logo{flex:0 0 auto;justify-content:center;gap:0;padding:0 26px;font:700 22px var(--sans);letter-spacing:-.02em}
-      .logo:before{inset:-60% 10% -40% -30%}
+      /* Banner (CV-Portfolio hero, dark) */
+      .banner{border-color:var(--line2);background:radial-gradient(70% 90% at 100% 0,#ef29391f 0,transparent 60%),linear-gradient(180deg,var(--cell),var(--panel));box-shadow:0 0 0 1px #ef293922,0 18px 40px #0008,0 0 60px -24px #ef293999}
+      .banner:before{display:none}
+      .bar{display:flex;align-items:center;gap:8px;padding:9px 16px;border-bottom:1px solid var(--line);background:var(--cellIn);color:var(--dim);font:400 11.5px var(--mono)}
+      .bar i{width:9px;height:9px;border-radius:50%;background:var(--line2)}.bar i:first-child{background:var(--red);box-shadow:0 0 8px #ef293988}
+      .bar span{margin-left:6px;color:var(--muted)}
+      .bar .kernel{display:flex;align-items:center;gap:7px;margin-left:auto;padding:2px 9px;border:1px solid var(--line2);border-radius:5px}
+      .bar .kernel b{width:8px;height:8px;border-radius:50%;border:2px solid var(--muted)}
+      .progress{height:2px;background:linear-gradient(90deg,var(--red),var(--coral) 70%,transparent)}
+      .hero{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;padding:26px 30px 28px}
+      .hero h1{margin:0;color:var(--white);font:700 clamp(36px,7vw,58px)/1 var(--sans);letter-spacing:-.045em;white-space:nowrap}
+      .hero h1 em{font-style:normal;color:var(--red)}
+      .hero p{margin:12px 0 0;color:var(--text);font:400 16px/1.55 var(--sans)}
+      .hero p strong{color:var(--white);font-weight:600}
+      .hero p span{color:var(--muted)}
+      .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+      .badge{display:inline-flex;overflow:hidden;border:1px solid var(--line2);border-radius:4px;font:500 11px var(--mono)}
+      .badge b{padding:3px 8px;background:var(--cellIn);color:var(--muted);font-weight:400}
+      .badge i{padding:3px 8px;background:var(--red);color:#fff;font-style:normal}
+      .badge.alt i{background:var(--deep)}.badge.ok i{background:#2b3341}
+      .hero img{width:128px;height:128px;border-radius:50%;object-fit:cover;filter:grayscale(.2) contrast(1.05);border:3px solid var(--cellIn);box-shadow:0 0 0 2px var(--red),0 0 30px -4px #ef293988,0 18px 40px #0008}
+
+      /* Label row (CV-Portfolio toolbar buttons) */
+      .label-row{display:flex;align-items:stretch;gap:12px;width:100%}
+      .label{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;padding:0 18px;border:1px solid var(--line2);border-radius:8px;background:var(--cellIn);color:var(--text);font:500 14px var(--mono);letter-spacing:.06em;text-decoration:none;box-shadow:0 10px 22px #0006;transition:border-color .2s,color .2s,transform .2s}
+      .label:hover{border-color:var(--coral);color:var(--coral);transform:translateY(-2px)}
+      .link{flex:1 1 auto}
+      .link .run{display:inline-grid;place-items:center;width:24px;height:24px;margin-right:12px;border-radius:50%;background:var(--red);color:#fff;font-size:9px;box-shadow:0 0 12px #ef293966}
+      .link>span:first-child{display:flex;align-items:center}
+      .mail{flex:0 0 52px;justify-content:center;padding:0}
+      .mail svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+      .logo{flex:0 0 auto;justify-content:center;gap:0;padding:0 24px;border-color:var(--red);background:var(--red);color:#fff;font:700 20px var(--sans);letter-spacing:-.02em;box-shadow:0 10px 22px #0006,0 0 22px -6px #ef2939aa}
+      .logo:hover{color:#fff;border-color:var(--coral);background:var(--coral)}
       .logo .word{display:inline-block;white-space:nowrap;line-height:1}
       .logo .r{display:inline-block;width:.65em;height:.7em;margin-right:-.02em;vertical-align:baseline;overflow:hidden}
-      .link{flex:1 1 auto}
-      .mail{flex:0 0 58px;justify-content:center;padding:0}
-      .mail svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
-      .mail:before{inset:-60% 0 -40% -40%}
-      .arrow{color:var(--coral);font-size:20px;line-height:1}
+      .arrow{color:var(--coral);font-size:18px;line-height:1}
 
       /* About me */
-      .about{position:relative;isolation:isolate;overflow:hidden;width:100%;padding:28px 30px 30px;border:1px solid #ffffff14;border-radius:16px;background:linear-gradient(120deg,#ef29390d,#ffffff05);box-shadow:inset 0 1px #ffffff0d,0 14px 28px #0006;backdrop-filter:blur(10px);text-align:left}
-      .about:before{content:'';position:absolute;inset:-40% 60% 55% -20%;background:#ff5b4a1a;filter:blur(40px);z-index:-1}
-      .about h3{display:flex;align-items:center;gap:12px;margin:0 0 18px;color:var(--coral);font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase}
-      .about h3:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#ff5b4a88,transparent)}
-      .about p{margin:0;color:#e2e4e9;font:400 17px/1.75 var(--sans)}
-      .about p+p{margin-top:14px}
+      .about{width:100%;padding:24px 30px 26px}
+      .about h3{margin-bottom:14px}
+      .about p{margin:0;color:var(--text);font:400 16px/1.7 var(--sans)}
+      .about p+p{margin-top:12px}
       .about strong{color:var(--white);font-weight:600}
+      .about mark{padding:0 3px;border-radius:3px;background:#ef293922;color:var(--coral)}
 
       /* Tech cloud */
-      .tech{position:relative;isolation:isolate;overflow:hidden;flex:1 1 0;min-width:0;padding:28px 30px 24px;border:1px solid #ffffff14;border-radius:16px;background:linear-gradient(120deg,#ef29390d,#ffffff05);box-shadow:inset 0 1px #ffffff0d,0 14px 28px #0006;backdrop-filter:blur(10px);text-align:left}
-      .tech h3{display:flex;align-items:center;gap:12px;margin:0;color:var(--coral);font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase}
-      .tech h3:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#ff5b4a88,transparent)}
+      .tech{flex:1 1 0;min-width:0;padding:24px 26px 20px}
       .cloud{position:relative;height:230px;margin-top:6px;cursor:grab;touch-action:none;user-select:none}
       .cloud:active{cursor:grabbing}
-      .cloud:before{content:'';position:absolute;left:50%;top:50%;width:240px;height:240px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#ef293926 0,transparent 68%);z-index:-1}
+      .cloud:before{content:'';position:absolute;left:50%;top:50%;width:220px;height:220px;transform:translate(-50%,-50%);border:1px dashed var(--line);border-radius:50%;background:radial-gradient(circle,#ef293914 0,transparent 68%);z-index:-1}
       .cloud .icon{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;will-change:transform,opacity}
       .cloud .icon img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 4px 10px #0009)}
-      .topics{display:flex;justify-content:center;gap:14px;color:var(--muted);font:500 12px var(--mono);letter-spacing:.2em;text-transform:uppercase}
-      .topics b{color:var(--coral);font-weight:500}
+      .topics{display:flex;justify-content:center;gap:6px}
+      .topics span{padding:1px 9px;border-radius:999px;background:#ef29391a;color:var(--coral);font:400 11px var(--mono);letter-spacing:.08em}
 
       /* Row: tech cloud + award card */
       .row2{display:flex;align-items:flex-start;gap:16px;width:100%}
-      /* Award card */
-      .award{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;position:relative;isolation:isolate;overflow:hidden;padding:22px 26px;border:1px solid #ffffff14;border-radius:16px;background:linear-gradient(120deg,#ef29390d,#ffffff05);box-shadow:inset 0 1px #ffffff0d,0 14px 28px #0006;backdrop-filter:blur(10px);text-align:left}
-      .award:before{content:'';position:absolute;inset:-40% -20% 55% 50%;background:#ff5b4a1a;filter:blur(40px);z-index:-1}
-      .award h3{display:flex;align-items:center;gap:12px;margin:0 0 16px;color:var(--coral);font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase}
-      .award h3:after{content:'';flex:1;order:1;height:1px;background:linear-gradient(90deg,#ff5b4a88,transparent)}
-      .award-date{order:2;color:var(--muted);font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase}
-      .award-main{display:flex;align-items:center;gap:16px}
-      .award-bar{align-self:stretch;flex:0 0 4px;border-radius:4px;background:linear-gradient(180deg,#ff5b4a,#ef2939 60%,#8f1425);box-shadow:0 0 14px #ef293966}
+      /* Award card (CV-Portfolio winner highlight) */
+      .award{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:20px 24px;border-color:#ef293977;background:linear-gradient(135deg,#ef29391c,var(--cell) 60%);box-shadow:0 0 0 1px #ef293922,0 14px 30px #0006,0 0 40px -18px #ef2939aa}
+      .award:before{display:none}
+      .award h3{margin-bottom:14px}
+      .award-date{order:10;color:var(--dim);font:400 10.5px var(--mono);letter-spacing:.08em}
+      .award-main{display:flex;align-items:center;gap:14px}
       .award-body{flex:1;min-width:0}
-      .award h4{margin:0;color:var(--white);font:600 20px/1.1 var(--sans);letter-spacing:-.03em;white-space:nowrap}
-      .award p{margin:6px 0 0;color:#e2e4e9;font:400 14px/1.4 var(--sans)}
+      .trophy{display:inline-flex;align-items:center;gap:6px;margin-bottom:8px;padding:2px 8px;border-radius:4px;background:var(--red);color:#fff;font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 0 14px #ef293966}
+      .award h4{margin:0;color:var(--white);font:600 19px/1.1 var(--sans);letter-spacing:-.03em;white-space:nowrap}
+      .award p{margin:5px 0 0;color:var(--muted);font:400 13.5px/1.4 var(--sans)}
       .award-main img{flex:0 0 auto;width:40px;height:40px;object-fit:contain}
+
       /* Heatmap */
-      .heat{position:relative;isolation:isolate;overflow:hidden;width:100%;padding:28px 30px 24px;border:1px solid #ffffff14;border-radius:16px;background:linear-gradient(120deg,#ef29390d,#ffffff05);box-shadow:inset 0 1px #ffffff0d,0 14px 28px #0006;backdrop-filter:blur(10px);text-align:left}
-      .heat:before{content:'';position:absolute;inset:-50% 55% 60% -15%;background:#ff5b4a1a;filter:blur(40px);z-index:-1}
-      .heat h3{display:flex;align-items:center;gap:12px;margin:0 0 20px;color:var(--coral);font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase}
-      .heat h3:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#ff5b4a88,transparent)}
-      .heat-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}
-      .heat-stats strong{display:block;color:var(--white);font:600 28px/1 var(--sans);letter-spacing:-.04em}
-      .heat-stats span{display:block;margin-top:6px;color:var(--muted);font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+      .heat{width:100%;padding:24px 30px 22px}
+      .heat h3{margin-bottom:18px}
+      .heat-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:20px}
+      .heat-stats>div{padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--cellIn)}
+      .heat-stats strong{display:block;color:var(--white);font:600 26px/1 var(--sans);letter-spacing:-.04em}
+      .heat-stats>div:first-child strong{color:var(--coral)}
+      .heat-stats span{display:block;margin-top:6px;color:var(--muted);font:400 10px var(--mono);letter-spacing:.04em;white-space:nowrap;text-transform:uppercase}
       .heat-graph{aspect-ratio:769/113}
       .heat-graph svg,.heat-graph img{display:block;width:100%;height:auto}
       .heat-graph text{fill:var(--muted);font:500 9px var(--mono)}
-      .heat-graph rect{stroke:#ffffff08;stroke-width:1}
-      .l0{fill:#ffffff0d;background:#ffffff0d}.l1{fill:#5a1520;background:#5a1520}.l2{fill:#9a1f2d;background:#9a1f2d}.l3{fill:#e0293b;background:#e0293b}.l4{fill:#ff6a59;background:#ff6a59}
-      .heat-foot{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin-top:14px;color:var(--muted);font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+      .heat-graph rect{stroke:#ffffff06;stroke-width:1}
+      .l0{fill:#141b26;background:#141b26}.l1{fill:#4a1520;background:#4a1520}.l2{fill:#8f1425;background:#8f1425}.l3{fill:#d32535;background:#d32535}.l4{fill:#ff5b4a;background:#ff5b4a}
+      .heat-foot{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin-top:12px;color:var(--dim);font:400 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase}
       .heat-foot i{width:11px;height:11px;border-radius:2.5px}
       .heat-foot span:first-child{margin-right:4px}.heat-foot span:last-child{margin-left:4px}
 
       /* README render mode (used by build_readme.py) */
-      html.render body{background:radial-gradient(70% 20% at 12% 4%,#6b2a2aaa 0,transparent 100%),radial-gradient(60% 18% at 90% 28%,#6b2a2a66 0,transparent 100%),radial-gradient(65% 18% at 10% 55%,#6b2a2a5c 0,transparent 100%),radial-gradient(60% 16% at 88% 78%,#6b2a2a55 0,transparent 100%),radial-gradient(60% 12% at 20% 100%,#6b2a2a4d 0,transparent 100%),#0d1117;padding:40px}
+      html.render body{background:radial-gradient(55% 14% at 50% 0,#ef293914 0,transparent 100%),radial-gradient(50% 12% at 100% 60%,#ef29390a 0,transparent 100%),var(--bg);padding:40px}
       html.render main{width:720px}
-      html.render .banner h2{font-size:60px}
+      html.render .hero h1{font-size:54px}
 
-      @media(max-width:680px){body{padding:18px}.banner h2{font-size:clamp(25px,9vw,38px)}.label{font-size:13px;min-height:50px;padding:0 14px}.logo{font-size:18px;padding:0 16px}.mail{flex-basis:50px}.about{padding:22px 18px}.about p{font-size:15px}.row2{flex-direction:column}.tech,.award{flex:none;width:100%}.award{padding:22px 18px}.heat{padding:22px 18px}.heat-stats{grid-template-columns:repeat(2,1fr)}.tech{padding:22px 18px 20px}.cloud{height:260px}.cloud .icon{width:34px;height:34px;margin:-17px 0 0 -17px}}
+      @media(max-width:680px){body{padding:18px}.hero{grid-template-columns:1fr;padding:22px 18px}.hero img{order:-1;width:96px;height:96px}.hero h1{font-size:clamp(28px,10vw,40px);white-space:normal}.bar .kernel{display:none}.label{font-size:12px;min-height:48px;padding:0 12px}.logo{font-size:17px;padding:0 14px}.mail{flex-basis:48px}.about{padding:22px 18px}.about p{font-size:15px}.row2{flex-direction:column}.tech,.award{flex:none;width:100%}.award{padding:20px 18px}.heat{padding:22px 18px}.heat-stats{grid-template-columns:repeat(2,1fr)}.tech{padding:22px 18px 20px}.cloud{height:260px}.cloud .icon{width:34px;height:34px;margin:-17px 0 0 -17px}}
     </style>
   </head>
   <body>
     <main>
       <div class="stack" data-part="stack">
-        <div class="banner" data-part="banner"><h2><strong>Data Science</strong><br /><em>&amp; Computer Engineer</em></h2></div>
+        <header class="card banner" data-part="banner">
+          <div class="bar"><i></i><i></i><i></i><span>arnau_portfolio.ipynb</span><span class="kernel">Python 3 <b></b> idle</span></div>
+          <div class="progress"></div>
+          <div class="hero">
+            <div>
+              <h1><em>Arnau</em> Muñoz Barrera</h1>
+              <p><strong>Data Scientist &amp; Computer Engineer</strong> <span>— AI · ML · Data · Systems</span></p>
+              <div class="badges">
+                <span class="badge"><b>M.Sc.</b><i>Data Science</i></span>
+                <span class="badge alt"><b>B.Sc.</b><i>Computer Engineering</i></span>
+              </div>
+            </div>
+            <img src="icons/selfie.jpg" alt="Arnau Muñoz Barrera" />
+          </div>
+        </header>
         <nav class="label-row" data-part="labels">
-          <a class="label glass link" data-part="link" href="https://arnaumb-dev.netlify.app/" target="_blank" rel="noreferrer"><span>Visit my website</span><span class="arrow">↗</span></a>
-          <a class="label glass mail" data-part="mail" href="mailto:arnaumunozbarrera@gmail.com" aria-label="Send me an email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 7 9-7"/></svg></a>
-          <a class="label glass logo" data-part="logo" href="https://arnaumb-dev.netlify.app/" target="_blank" rel="noreferrer" aria-label="ARNAU"><span class="word">A<svg class="r" viewBox="0 0 650 700" aria-hidden="true"><rect x="66" y="0" width="132" height="700" fill="currentColor"/><path d="M250,55 H330 A90,90 0 0 1 330,235 H270 M300,235 L600,412" fill="none" stroke="currentColor" stroke-width="110"/></svg>NAU</span></a>
+          <a class="label link" data-part="link" href="https://arnaumb-dev.netlify.app/" target="_blank" rel="noreferrer"><span><span class="run">▶</span>Visit my website</span><span class="arrow">↗</span></a>
+          <a class="label mail" data-part="mail" href="mailto:arnaumunozbarrera@gmail.com" aria-label="Send me an email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 7 9-7"/></svg></a>
+          <a class="label logo" data-part="logo" href="https://arnaumb-dev.netlify.app/" target="_blank" rel="noreferrer" aria-label="ARNAU"><span class="word">A<svg class="r" viewBox="0 0 650 700" aria-hidden="true"><rect x="66" y="0" width="132" height="700" fill="currentColor"/><path d="M250,55 H330 A90,90 0 0 1 330,235 H270 M300,235 L600,412" fill="none" stroke="currentColor" stroke-width="110"/></svg>NAU</span></a>
         </nav>
-        <section class="about" data-part="about">
-          <h3>About me</h3>
+        <section class="card about" data-part="about">
+          <h3>About me <small>01</small></h3>
           <p>I am a <strong>Data Scientist</strong> &amp; <strong>Computer Engineer</strong> focused on <strong>AI, ML, data &amp; systems</strong>. I build solutions that improve how people and technology interact.</p>
           <p>I have taken solutions from idea to <strong>production</strong>, delivering them to clients with high performance and strong satisfaction.</p>
           <p>I focus on reliable, scalable systems that create real impact from day one.</p>
         </section>
         <div class="row2" data-part="row2">
-          <section class="tech" data-part="tech">
-            <h3>Tools &amp; skills</h3>
+          <section class="card tech" data-part="tech">
+            <h3>Tools &amp; skills <small>02</small></h3>
             <div class="cloud" id="cloud" role="img" aria-label="Technologies: PyTorch, Python, R, NumPy, Polars, Tableau, Apache Airflow, GitHub, AWS, Docker, databases"></div>
-            <div class="topics"><span>AI</span><b>·</b><span>ML</span><b>·</b><span>Data</span></div>
+            <div class="topics"><span>ai</span><span>ml</span><span>data</span><span>systems</span></div>
           </section>
-          <article class="award" data-part="award">
-            <h3>Awards<span class="award-date">November 2025</span></h3>
+          <article class="card award" data-part="award">
+            <h3>Awards <small>03</small><span class="award-date">Nov 2025</span></h3>
             <div class="award-main">
-              <span class="award-bar" aria-hidden="true"></span>
               <div class="award-body">
+                <span class="trophy">🏆 Winner</span>
                 <h4>UAB Hackathon Winner</h4>
                 <p>Grupo Caja Ingenieros Challenge</p>
               </div>
@@ -135,8 +164,8 @@
             </div>
           </article>
         </div>
-        <section class="heat" data-part="heatmap">
-          <h3>GitHub activity</h3>
+        <section class="card heat" data-part="heatmap">
+          <h3>GitHub activity <small>04</small></h3>
           <div class="heat-stats">
             <div><strong id="hTotal">—</strong><span>Contributions · 1y</span></div>
             <div><strong id="hLongest">—</strong><span>Longest streak</span></div>
