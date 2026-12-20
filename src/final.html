@@ -32,7 +32,7 @@
       .bar .kernel{display:flex;align-items:center;gap:7px;margin-left:auto;padding:2px 9px;border:1px solid var(--line2);border-radius:5px}
       .bar .kernel b{width:8px;height:8px;border-radius:50%;border:2px solid var(--muted)}
       .progress{height:2px;background:linear-gradient(90deg,var(--red),var(--coral) 70%,transparent)}
-      .hero{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;padding:26px 30px 28px}
+      .hero{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;padding:26px 30px 28px}
       .hero h1{margin:0;color:var(--white);font:700 clamp(36px,7vw,58px)/1 var(--sans);letter-spacing:-.045em;white-space:nowrap}
       .hero h1 em{font-style:normal;color:var(--red)}
       .hero p{margin:12px 0 0;color:var(--text);font:400 16px/1.55 var(--sans)}
@@ -43,7 +43,6 @@
       .badge b{padding:3px 8px;background:var(--cellIn);color:var(--muted);font-weight:400}
       .badge i{padding:3px 8px;background:var(--red);color:#fff;font-style:normal}
       .badge.alt i{background:var(--deep)}.badge.ok i{background:#2b3341}
-      .hero img{width:128px;height:128px;border-radius:50%;object-fit:cover;filter:grayscale(.2) contrast(1.05);border:3px solid var(--cellIn);box-shadow:0 0 0 2px var(--red),0 0 30px -4px #ef293988,0 18px 40px #0008}
 
       /* Label row (CV-Portfolio toolbar buttons) */
       .label-row{display:flex;align-items:stretch;gap:12px;width:100%}
@@ -93,19 +92,19 @@
       .award-main img{flex:0 0 auto;width:40px;height:40px;object-fit:contain}
 
       /* Heatmap */
-      .heat{width:100%;padding:24px 30px 22px}
-      .heat h3{margin-bottom:18px}
-      .heat-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:20px}
-      .heat-stats>div{padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--cellIn)}
-      .heat-stats strong{display:block;color:var(--white);font:600 26px/1 var(--sans);letter-spacing:-.04em}
-      .heat-stats>div:first-child strong{color:var(--coral)}
-      .heat-stats span{display:block;margin-top:6px;color:var(--muted);font:400 10px var(--mono);letter-spacing:.04em;white-space:nowrap;text-transform:uppercase}
+      .heat{position:relative;isolation:isolate;overflow:hidden;width:100%;padding:28px 30px 24px;border:1px solid #ffffff14;border-radius:16px;background:linear-gradient(120deg,#ef29390d,#ffffff05);box-shadow:inset 0 1px #ffffff0d,0 14px 28px #0006;backdrop-filter:blur(10px);text-align:left}
+      .heat:before{content:'';position:absolute;inset:-50% 55% 60% -15%;background:#ff5b4a1a;filter:blur(40px);z-index:-1}
+      .heat h3{display:flex;align-items:center;gap:12px;margin:0 0 20px;color:var(--coral);font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+      .heat h3:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#ff5b4a88,transparent)}
+      .heat-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}
+      .heat-stats strong{display:block;color:var(--white);font:600 28px/1 var(--sans);letter-spacing:-.04em}
+      .heat-stats span{display:block;margin-top:6px;color:var(--muted);font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase}
       .heat-graph{aspect-ratio:769/113}
       .heat-graph svg,.heat-graph img{display:block;width:100%;height:auto}
       .heat-graph text{fill:var(--muted);font:500 9px var(--mono)}
-      .heat-graph rect{stroke:#ffffff06;stroke-width:1}
-      .l0{fill:#141b26;background:#141b26}.l1{fill:#4a1520;background:#4a1520}.l2{fill:#8f1425;background:#8f1425}.l3{fill:#d32535;background:#d32535}.l4{fill:#ff5b4a;background:#ff5b4a}
-      .heat-foot{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin-top:12px;color:var(--dim);font:400 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+      .heat-graph rect{stroke:#ffffff08;stroke-width:1}
+      .l0{fill:#ffffff0d;background:#ffffff0d}.l1{fill:#5a1520;background:#5a1520}.l2{fill:#9a1f2d;background:#9a1f2d}.l3{fill:#e0293b;background:#e0293b}.l4{fill:#ff6a59;background:#ff6a59}
+      .heat-foot{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin-top:14px;color:var(--muted);font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase}
       .heat-foot i{width:11px;height:11px;border-radius:2.5px}
       .heat-foot span:first-child{margin-right:4px}.heat-foot span:last-child{margin-left:4px}
 
@@ -114,7 +113,7 @@
       html.render main{width:720px}
       html.render .hero h1{font-size:54px}
 
-      @media(max-width:680px){body{padding:18px}.hero{grid-template-columns:1fr;padding:22px 18px}.hero img{order:-1;width:96px;height:96px}.hero h1{font-size:clamp(28px,10vw,40px);white-space:normal}.bar .kernel{display:none}.label{font-size:12px;min-height:48px;padding:0 12px}.logo{font-size:17px;padding:0 14px}.mail{flex-basis:48px}.about{padding:22px 18px}.about p{font-size:15px}.row2{flex-direction:column}.tech,.award{flex:none;width:100%}.award{padding:20px 18px}.heat{padding:22px 18px}.heat-stats{grid-template-columns:repeat(2,1fr)}.tech{padding:22px 18px 20px}.cloud{height:260px}.cloud .icon{width:34px;height:34px;margin:-17px 0 0 -17px}}
+      @media(max-width:680px){body{padding:18px}.hero{grid-template-columns:1fr;padding:22px 18px}.hero h1{font-size:clamp(28px,10vw,40px);white-space:normal}.bar .kernel{display:none}.label{font-size:12px;min-height:48px;padding:0 12px}.logo{font-size:17px;padding:0 14px}.mail{flex-basis:48px}.about{padding:22px 18px}.about p{font-size:15px}.row2{flex-direction:column}.tech,.award{flex:none;width:100%}.award{padding:20px 18px}.heat{padding:22px 18px}.heat-stats{grid-template-columns:repeat(2,1fr)}.tech{padding:22px 18px 20px}.cloud{height:260px}.cloud .icon{width:34px;height:34px;margin:-17px 0 0 -17px}}
     </style>
   </head>
   <body>
@@ -132,7 +131,6 @@
                 <span class="badge alt"><b>B.Sc.</b><i>Computer Engineering</i></span>
               </div>
             </div>
-            <img src="icons/selfie.jpg" alt="Arnau Muñoz Barrera" />
           </div>
         </header>
         <nav class="label-row" data-part="labels">
@@ -164,8 +162,8 @@
             </div>
           </article>
         </div>
-        <section class="card heat" data-part="heatmap">
-          <h3>GitHub activity <small>04</small></h3>
+        <section class="heat" data-part="heatmap">
+          <h3>GitHub activity</h3>
           <div class="heat-stats">
             <div><strong id="hTotal">—</strong><span>Contributions · 1y</span></div>
             <div><strong id="hLongest">—</strong><span>Longest streak</span></div>
